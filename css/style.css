@@ -24,9 +24,8 @@ body {
   font-family: 'Inter', sans-serif; 
   background-color: var(--body-color); 
   color: var(--text-color); 
-  transition: .4s; 
+  transition: .4s;
 }
-
 h1, h2, h3 {
   color: var(--title-color); 
   font-family: 'Poppins', sans-serif; 
@@ -127,13 +126,10 @@ img, svg {
 
 .header {
   width: 100%; 
-  position: fixed; 
-  top: 0; 
-  left: 0; 
-  z-index: 100; 
-  background: rgba(var(--body-color), 0.8);
-  backdrop-filter: blur(10px); 
-  transition: .4s;
+  position: relative; 
+  background: var(--container-color);
+  box-shadow: 0 4px 20px hsla(var(--hue), 20%, 15%, 0.05);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .scroll-header { 
@@ -148,13 +144,21 @@ img, svg {
 }
 
 .nav__logo { 
-  font-size: 1.25rem; 
-  font-weight: 700; 
+  font-size: 1.5rem; 
+  font-weight: 800; 
   color: var(--title-color); 
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
 }
 
 .nav__logo span { 
   color: var(--first-color); 
+  transition: 0.3s;
+}
+
+.nav__logo:hover span {
+  color: var(--first-color-alt);
 }
 
 .nav__btns { 
@@ -190,12 +194,39 @@ img, svg {
     gap: 1.5rem; 
   }
   
-  .show-menu { 
+  #menu-toggle:checked ~ .nav .nav__menu { 
     top: 0; 
+    box-shadow: 0 8px 24px hsla(var(--hue), 20%, 15%, 0.1);
   }
 }
 
-.nav__link:hover, .active-link { 
+.nav__link {
+  position: relative;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--first-color);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav__link:hover { 
+  color: var(--first-color); 
+}
+
+.nav__link:hover::after, .active-link::after {
+  width: 100%;
+}
+
+.active-link { 
   color: var(--first-color); 
 }
 
@@ -241,28 +272,76 @@ img, svg {
   gap: 1.5rem; 
 }
 
-.home__social { 
-  display: flex; 
-  gap: 1rem; 
-  margin-bottom: 1rem; 
+.sticky-social {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
 }
 
-.home__social-icon { 
-  font-size: 1.25rem; 
-  color: var(--first-color); 
-  padding: .5rem; 
-  border-radius: 50%; 
-  background: var(--container-color); 
-  border: 1px solid var(--border-color); 
-  transition: .3s; 
+.sticky-social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: var(--container-color);
+  color: var(--first-color);
+  border-radius: 0 .75rem .75rem 0;
+  box-shadow: 2px 2px 15px hsla(var(--hue), 80%, 55%, 0.15);
+  transition: .4s;
+  animation: bounceIcon 2.5s ease-in-out infinite;
 }
 
-.home__social-icon:hover { 
-  background: var(--first-color); 
-  color: #fff; 
-  transform: translateY(-3px); 
+.sticky-social__link span {
+  display: none;
 }
 
+.sticky-social__link:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.sticky-social__link:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.sticky-social__link:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes bounceIcon {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    transform: translateX(5px) scale(1.1);
+  }
+}
+
+.sticky-social__link:hover {
+  width: 140px;
+  justify-content: space-between;
+  padding: 0 1rem;
+  animation-play-state: paused;
+  background: var(--first-color);
+  color: #fff;
+}
+
+.sticky-social__link:hover span {
+  display: block;
+}
+
+.sticky-social__link:hover i {
+  color: #fff;
+}
+
+.sticky-social__link i {
+  font-size: 1.25rem;
+  transition: .3s;
+}
 .home__title { 
   font-size: 2.25rem; 
 }
@@ -352,17 +431,24 @@ img, svg {
   align-items: center; 
 }
 
-.portfolio__img-box { 
-  height: 200px; 
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  font-size: 4rem; 
-  color: var(--first-color); 
-  opacity: 0.5; 
-  background: var(--border-color); 
-  margin: -1.5rem -1.5rem 1.5rem; 
-  border-radius: 1rem 1rem 0 0; 
+
+.portfolio__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1rem 1rem 0 0;
+    transition: .3s;
+}
+
+.portfolio__card:hover .portfolio__img {
+    transform: scale(1.05);
+}
+
+.portfolio__img-box {
+    height: 200px;
+    overflow: hidden;
+    margin: -1.5rem -1.5rem 1.5rem;
+    border-radius: 1rem 1rem 0 0;
 }
 
 .portfolio__title { 
@@ -499,6 +585,7 @@ img, svg {
   }
   
   .nav__list { 
+    display: flex;
     flex-direction: row; 
     gap: 2rem; 
   }
